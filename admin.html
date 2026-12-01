@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZB FASHION — অ্যাডমিন প্যানেল</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23141416'/><text x='50' y='70' font-size='52' font-family='Arial' font-weight='bold' fill='%23b0894f' text-anchor='middle'>ZB</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+  <!-- ================= LOGIN ================= -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="lc-logo">
+        <div class="lg-mark">ZB</div>
+        <h1>ZB FASHION</h1>
+        <p class="lc-sub">অ্যাডমিন প্যানেলে এসে স্বাগতম</p>
+      </div>
+      <div class="login-err" id="loginErr">পাসওয়ার্ড অসঠিক। যেমন দেওয়া হয়েছে পুনরায় দিন।</div>
+      <form id="loginForm">
+        <div class="field" style="margin-bottom:18px">
+          <label for="loginUser">ইউজার নাম</label>
+          <input type="text" id="loginUser" value="admin" autocomplete="username">
+        </div>
+        <div class="field" style="margin-bottom:22px">
+          <label for="loginPass">পাসওয়ার্ড</label>
+          <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%">লগইন করুন</button>
+      </form>
+      <a href="index.html" class="btn btn-ghost" style="width:100%;margin-top:14px">← স্টোরফ্রেন্টে ফিরে যান</a>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN SHELL ================= -->
+  <div id="adminShell" class="admin-shell" style="display:none">
+    <aside class="admin-side">
+      <div class="as-brand"><span class="dot"></span> ZB FASHION</div>
+      <nav class="admin-nav">
+        <button data-view="dashboard" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          ড্যাশবোর্ড
+        </button>
+        <button data-view="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          প্রোডাক্ট
+        </button>
+        <button data-view="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          ক্যাটাগরি
+        </button>
+        <button data-view="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          অর্ডার
+        </button>
+        <button data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.2 2h-.4a2 2 0 0 0-2 2 2.7 2.7 0 0 1-1.4 2.6l-.6.2a2 2 0 0 1-2.6 0 2 2 0 0 0-2.6 0l-.6.2A2.7 2.7 0 0 1 3 9.6a2 2 0 0 0 0 1.4l.2.6a2 2 0 0 1 0 2.6 2 2 0 0 0 0 1.4l-.2.6a2.7 2.7 0 0 1 1.4 2.6 2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.4a2 2 0 0 1 2-2h.4a2 2 0 0 0 2 2v.4a2 2 0 0 1 2 2h.2a2.7 2.7 0 0 1 2.6 1.4l.2.6a2 2 0 0 0 1.4 0 2 2 0 0 1 2.6 0l.6-.2a2.7 2.7 0 0 1 2.6-1.4 2 2 0 0 0 1.4 0 2 2 0 0 1 0 2.6l-.2.6a2.7 2.7 0 0 1-1.4 2.6 2 2 0 0 0-2 2v.4a2 2 0 0 0 2 2h.4a2 2 0 0 1 0 2h-.4a2 2 0 0 0-2 2v-.4a2 2 0 0 1-2-2h-.2a2.7 2.7 0 0 1-2.6-1.4l-.2-.6a2 2 0 0 0-1.4 0 2 2 0 0 1-2.6 0l-.6.2A2.7 2.7 0 0 1 13 21.4a2 2 0 0 0-2 2v.4a2 2 0 0 1-2 2h-.4a2 2 0 0 0-2 2 2.7 2.7 0 0 1-2.6-1.4l-.6-.2a2 2 0 0 1 0-2.6 2.7 2.7 0 0 1 1.4-2.6l.6-.2a2 2 0 0 1 2.6 0 2 2 0 0 0 2.6 0l.6-.2A2.7 2.7 0 0 1 16.4 6a2 2 0 0 0 2-2v-.4a2 2 0 0 1 2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          ডেলিভারি সেটিংস
+        </button>
+        <button data-view="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+          ব্র্যান্ড ও লোগো AI
+        </button>
+      </nav>
+      <div class="as-foot">
+        <a href="index.html" target="_blank" style="color:rgba(255,255,255,.5)">স্টোরফ্রেন্ট দেখুন ↗</a>
+        <br><br>
+        <button id="btnLogout" style="color:rgba(255,255,255,.5);font-size:12.5px">লগআউট</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section id="view-dashboard">
+        <div class="admin-page-head">
+          <div><h2>ড্যাশবোর্ড</h2><p>ZB FASHION-এর সারসংক্ষেপ — সমস্ত তথ্য স্থানীয় স্টোরেজে সেভ থাকছে</p></div>
+          <button class="btn btn-black btn-sm" id="dashNewOrder">+ নতুন অর্ডার সিমুলেট</button>
+        </div>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="table-wrap" style="margin-top:8px">
+          <table class="admin-table">
+            <thead><tr><th>অর্ডার আইডি</th><th>কাস্টমার</th><th>এরিয়া</th><th>COD মূল্য</th><th>স্ট্যাটাস</th><th>তারিখ</th></tr></thead>
+            <tbody id="dashOrders"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCTS ============ -->
+      <section id="view-products" style="display:none">
+        <div class="admin-page-head">
+          <div><h2>প্রোডাক্ট ম্যানেজ</h2><p>নতুন প্রোডাক্ট যোগ করুন, এডিট বা ডিলিট করুন</p></div>
+          <button class="btn btn-gold" id="btnAddProduct">+ নতুন প্রোডাক্ট</button>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="productSearch" placeholder="প্রোডাক্ট নাম দিয়ে খুঁজুন...">
+          <select id="productCatFilter"><option value="">সব ক্যাটাগরি</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>প্রোডাক্ট</th><th>ক্যাটাগরি</th><th>প্রাইস</th><th>স্টক</th><th>সাইজ</th><th>ছবি/ভিডিও</th><th>অপশন</th></tr></thead>
+            <tbody id="productRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ CATEGORIES ============ -->
+      <section id="view-categories" style="display:none">
+        <div class="admin-page-head">
+          <div><h2>ক্যাটাগরি ম্যানেজ</h2><p>নতুন ক্যাটাগরি যোগ করুন বা ডিলিট করুন</p></div>
+          <button class="btn btn-gold" id="btnAddCat">+ নতুন ক্যাটাগরি</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>ক্যাটাগরির নাম</th><th>প্রোডাক্ট সংখ্যা</th><th>অপশন</th></tr></thead>
+            <tbody id="catRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ ORDERS ============ -->
+      <section id="view-orders" style="display:none">
+        <div class="admin-page-head">
+          <div><h2>অর্ডার ম্যানেজ</h2><p>কাস্টমার অর্ডার, ডেলিভারি চার্জ তথ্য ও স্ট্যাটাস নিয়ন্ত্রণ</p></div>
+        </div>
+        <div class="stat-grid" id="orderStats"></div>
+        <div class="table-wrap" id="ordersWrap">
+          <table class="admin-table">
+            <thead><tr><th>অর্ডার আইডি</th><th>কাস্টমার</th><th>ফোন</th><th>ঠিকানা</th><th>এরিয়া</th><th>ডেলিভারি চার্জ</th><th>অগ্রিম ট্রান্স.</th><th>COD মূল্য</th><th>স্ট্যাটাস</th><th>তারিখ</th></tr></thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ DELIVERY SETTINGS ============ -->
+      <section id="view-settings" style="display:none">
+        <div class="admin-page-head">
+          <div><h2>ডেলিভারি চার্জ সেটিংস</h2><p>পরিবর্তন করলে সাথে সাথে ওয়েবসাইট ও চেকআউটে আপডেট হবে</p></div>
+        </div>
+        <div class="panel" style="max-width:680px">
+          <div class="settings-note">
+            ⚠ ডেলিভারি চার্জ ও নিয়ম এখানে সেভ করলে স্টোরফ্রেন্টের প্রোডাক্ট পেজ, চেকআউট ও অর্ডার হিসাব সব কន্যাক্টে আপডেট হবে।
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>ঢাকার ভেতরে ডেলিভারি চার্জ (টাকা)</label>
+              <input type="number" id="setDhaka" min="0" step="5">
+            </div>
+            <div class="field">
+              <label>ঢাকার বাইরে ডেলিভারি চার্জ (টাকা)</label>
+              <input type="number" id="setOutside" min="0" step="5">
+            </div>
+          </div>
+          <div class="field">
+            <label>ডেলিভারি নিয়ম (বিস্তারিত বিবরণ)</label>
+            <textarea id="setRules" rows="7" style="font-family:inherit"></textarea>
+            <p class="muted" style="margin-top:6px">নতুন লাইনে নিয়ম লিখুন — প্রোডাক্ট পেজ ও চেকআউটে এই বিবরণ দেখা যাবে।</p>
+          </div>
+          <button class="btn btn-gold" id="btnSaveSettings">সেভ করুন</button>
+          <div class="save-banner" id="settingsBanner">✓ সেটিংস আপডেট হয়েছে — স্টোরফ্রেন্টে সাথে সাথে কার্যকর হবে</div>
+        </div>
+      </section>
+
+      <!-- ============ LOGO GENERATOR ============ -->
+      <section id="view-logo" style="display:none">
+        <div class="admin-page-head">
+          <div><h2>ব্র্যান্ড ও লোগো এআই জেনারেটর</h2><p>ZB FASHION-এর জন্য বিভিন্ন স্টাইলের প্রফেশনাল SVG লোগো কাস্টমাইজ ও তৈরি করুন</p></div>
+        </div>
+        <div class="logo-gen-grid">
+          <div>
+            <div class="logo-preview-box" id="logoPreview" style="background:#fff"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn btn-gold" id="btnGenerateLogo">✦ লোগো তৈরি করুন</button>
+              <button class="btn btn-outline" id="btnDownloadLogo">SVG ডাউনলোড</button>
+              <button class="btn btn-black" id="btnSetLogo">ওয়েবসাইটে সেট করুন</button>
+              <button class="btn btn-danger" id="btnResetLogo">ডিফল্টে ফিরিয়ে আনুন</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3><span class="step-num">✦</span> কাস্টমাইজ করুন</h3>
+            <div class="logo-custom">
+              <div class="field" style="margin:0;flex:1;min-width:180px">
+                <label>ব্র্যান্ড নাম</label>
+                <input type="text" id="logoBrandName" value="ZB FASHION" style="width:100%">
+              </div>
+              <div class="field" style="margin:0">
+                <label>অ্যাকসেন্ট কালার</label>
+                <div class="color-swatches" id="logoSwatches"></div>
+              </div>
+            </div>
+            <div class="style-grid" id="styleGrid"></div>
+            <p class="muted" style="margin-top:14px">স্টাইল নির্বাচন করে "লোগো তৈরি করুন" বাটনে প্রিভিউ করুন। "ওয়েবসাইটে সেট করুন" বাটনে এক ক্লিকে হেডারে সেট করা যাবে।</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= PRODUCT MODAL ================= -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" style="max-width:680px">
+      <div class="admin-modal-head">
+        <h3 id="pmTitle">নতুন প্রোডাক্ট</h3>
+        <button class="icon-btn" id="pmClose" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="admin-modal-body">
+        <input type="hidden" id="pmId">
+        <div class="field">
+          <label>প্রোডাক্ট নাম *</label>
+          <input type="text" id="pmName" placeholder="প্রোডাক্টের নাম লিখুন">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>ক্যাটাগরি *</label>
+            <select id="pmCategory"></select>
+          </div>
+          <div class="field">
+            <label>প্রাইস (টাকা) *</label>
+            <input type="number" id="pmPrice" min="0" step="10" placeholder="উদাহরণ: 1850">
+          </div>
+          <div class="field">
+            <label>স্টক</label>
+            <input type="number" id="pmStock" min="0" step="1" value="10">
+          </div>
+          <div class="field">
+            <label>অ্যাভেইলেবল সাইজ</label>
+            <div class="size-checks" id="pmSizes"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>মাল্টিপল ছবি <span class="muted">(ক্লিক করে আপলোড · প্রধান ছবি নির্বাচন করুন)</span></label>
+          <div class="media-grid" id="pmMedia"></div>
+          <label class="img-upload" for="pmImage" style="margin-top:10px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            <div>+ আরো ছবি যোগ করুন</div>
+          </label>
+          <input type="file" id="pmImage" accept="image/*" multiple style="display:none">
+        </div>
+
+        <div class="field">
+          <label>ভিডিও (অপশনাল — না দিলে শুধু ছবি দেখাবে)</label>
+          <div class="video-row">
+            <div class="video-preview" id="pmVideoPreview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1">
+              <input type="file" id="pmVideoFile" accept="video/*" style="display:none">
+              <label class="img-upload" for="pmVideoFile" style="margin-bottom:8px">+ ভিডিও আপলোড (কোনো না কোনো ৩.৫MB)</label>
+              <input type="text" id="pmVideoUrl" placeholder="ভিডিও URL লিংক (বিকল্প)" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line)">
+              <button class="btn btn-danger btn-sm" id="pmVideoRemove" style="margin-top:8px;display:none">ভিডিও আনুমানিক করুন</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>প্রোডাক্ট ডেসক্রিপশন <span class="muted">(নতুন লাইন = নতুন প্যারাগ্রাফ, শুরুতে '- ' = বুলেট পয়েন্ট)</span></label>
+          <textarea id="pmDesc" rows="6" placeholder="প্রোডাক্টের প্রথম বিবরণ লিখুন&#10;- ফেব্রিক: ...&#10;- সাইজ গাইড: ...&#10;- ডিটেইল: ..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+          <button class="btn btn-ghost" id="pmCancel">cancel</button>
+          <button class="btn btn-gold" id="pmSave">সেভ করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORY MODAL ================= -->
+  <div class="modal-backdrop" id="catModal">
+    <div class="modal" style="max-width:460px">
+      <div class="admin-modal-head">
+        <h3 id="catTitle">নতুন ক্যাটাগরি</h3>
+        <button class="icon-btn" id="catClose" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="field">
+          <label>ক্যাটাগরির নাম *</label>
+          <input type="text" id="catName" placeholder="ক্যাটাগরির নাম লিখুন">
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button class="btn btn-ghost" id="catCancel">cancel</button>
+          <button class="btn btn-gold" id="catSave">সেভ করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
